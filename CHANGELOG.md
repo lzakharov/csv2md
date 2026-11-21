@@ -4,6 +4,7 @@
 * Add `pad` option to `Table.markdown()` and `--compact` CLI flag for compact
   table output: unpadded rows with minimal `---` separators, for leaner source
   files. Alignment markers still apply
+* Fix column loss on ragged CSV input: pad short rows with empty cells instead of sizing columns by the narrowest row
 
 # 1.8.0 (November 10, 2026)
 
