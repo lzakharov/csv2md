@@ -18,12 +18,7 @@ class TestMain(TestCase):
     @mock.patch("sys.stdout", new_callable=io.StringIO)
     def test_compact_flag_no_header_row(self, mock_stdout):
         main()
-        expected = (
-            "| a | b |\n"
-            "| --- | --- |\n"
-            "| 1997 | Ford |\n"
-            "| 1999 | Chevy |"
-        )
+        expected = "| a | b |\n| --- | --- |\n| 1997 | Ford |\n| 1999 | Chevy |"
         self.assertEqual(expected, mock_stdout.getvalue().strip())
 
 
