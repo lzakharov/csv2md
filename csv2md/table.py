@@ -14,6 +14,7 @@ class Table:
         right_aligned_columns=None,
         no_header_row=False,
         newline_replacement="<br>",
+        pad=True,
     ):
         if len(self.cells) == 0:
             return ""
@@ -38,19 +39,33 @@ class Table:
         def format_row(row):
             return "| " + " | ".join(row) + " |"
 
-        rows = [format_row(ljust_row(row)) for row in cells]
-        separators = ["-" * width for width in widths]
+        if pad:
+            rows = [format_row(ljust_row(row)) for row in cells]
+            separators = ["-" * width for width in widths]
+        else:
+            # Compact mode: no column padding, minimal separators.
+            # Keeps source files lean when cells have very different lengths.
+            rows = [format_row(row) for row in cells]
+            separators = ["---" for _ in widths]
 
         if right_aligned_columns is not None:
             for column in right_aligned_columns:
-                separators[column] = ("-" * (widths[column] - 1)) + ":"
+                separators[column] = (
+                    ("-" * (widths[column] - 1)) + ":" if pad else "-:"
+                )
         if center_aligned_columns is not None:
             for column in center_aligned_columns:
-                separators[column] = ":" + ("-" * (widths[column] - 2)) + ":"
+                separators[column] = (
+                    ":" + ("-" * (widths[column] - 2)) + ":" if pad else ":-:"
+                )
 
         if no_header_row:
             width = len(cells[0])
-            rows.insert(0, format_row(ljust_row(self.make_default_headers(width))))
+            headers = list(self.make_default_headers(width))
+            if pad:
+                rows.insert(0, format_row(ljust_row(headers)))
+            else:
+                rows.insert(0, format_row(headers))
 
         rows.insert(1, format_row(separators))
 
