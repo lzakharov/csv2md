@@ -58,6 +58,13 @@ with open("input.csv") as f:
 print(table.markdown())
 ```
 
+For a leaner source file, pass `pad=False` (or use `--compact` on the CLI) to
+emit unpadded rows with minimal `---` separators. Alignment markers still apply:
+
+```commandline
+csv2md --compact table.csv
+```
+
 ### Examples
 
 Input file: `simple.csv`

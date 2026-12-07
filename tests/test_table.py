@@ -164,6 +164,30 @@ class TestTable(TestCase):
         actual = table.markdown([1, 2], [4])
         self.assertEqual(expected, actual)
 
+    def test_markdown_compact(self):
+        expected = (
+            "| year | make | model | description | price |\n"
+            "| --- | --- | --- | --- | --- |\n"
+            "| 1997 | Ford | E350 | ac, abs, moon | 3000.00 |\n"
+            "| 1999 | Chevy | Venture «Extended Edition» |  | 4900.00 |\n"
+            "| 1996 | Jeep | Grand Cherokee | MUST SELL! air \\| moon roof \\| loaded | 4799.00 |"
+        )
+        table = Table(normal_cells)
+        actual = table.markdown(pad=False)
+        self.assertEqual(expected, actual)
+
+    def test_markdown_compact_with_alignment(self):
+        expected = (
+            "| year | make | model | description | price |\n"
+            "| --- | :-: | :-: | --- | -: |\n"
+            "| 1997 | Ford | E350 | ac, abs, moon | 3000.00 |\n"
+            "| 1999 | Chevy | Venture «Extended Edition» |  | 4900.00 |\n"
+            "| 1996 | Jeep | Grand Cherokee | MUST SELL! air \\| moon roof \\| loaded | 4799.00 |"
+        )
+        table = Table(normal_cells)
+        actual = table.markdown([1, 2], [4], pad=False)
+        self.assertEqual(expected, actual)
+
     def test_markdown_with_default_columns(self):
         expected = normal_md_with_default_columns
         table = Table(normal_cells)

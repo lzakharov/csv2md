@@ -1,6 +1,9 @@
 # Unreleased
 
 * Add `--newline-replacement` option to customize newline replacement in cells
+* Add `pad` option to `Table.markdown()` and `--compact` CLI flag for compact
+  table output: unpadded rows with minimal `---` separators, for leaner source
+  files. Alignment markers still apply
 
 # 1.8.0 (November 10, 2026)
 
