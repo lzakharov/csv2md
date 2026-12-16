@@ -61,7 +61,7 @@ class Table:
 
         if no_header_row:
             width = len(cells[0])
-            headers = list(self.make_default_headers(width))
+            headers = self.make_default_headers(width)
             if pad:
                 rows.insert(0, format_row(ljust_row(headers)))
             else:

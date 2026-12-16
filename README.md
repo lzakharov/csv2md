@@ -58,13 +58,6 @@ with open("input.csv") as f:
 print(table.markdown())
 ```
 
-For a leaner source file, pass `pad=False` (or use `--compact` on the CLI) to
-emit unpadded rows with minimal `---` separators. Alignment markers still apply:
-
-```commandline
-csv2md --compact table.csv
-```
-
 ### Examples
 
 Input file: `simple.csv`
@@ -104,7 +97,7 @@ To view help run `csv2md -h`:
 usage: csv2md [-h] [-d DELIMITER] [-q QUOTECHAR] [-C COLUMNS]
               [-c [CENTER_ALIGNED_COLUMNS ...]]
               [-r [RIGHT_ALIGNED_COLUMNS ...]] [-H]
-              [--newline-replacement NEWLINE_REPLACEMENT]
+              [--newline-replacement NEWLINE_REPLACEMENT] [--compact]
               [CSV_FILE ...]
 
 Parse CSV files into Markdown tables.
@@ -132,6 +125,8 @@ options:
   --newline-replacement NEWLINE_REPLACEMENT
                         replace newlines ('\n' and '\r\n') in cells with this
                         string. Use '&#10;' for renderers that sanitize HTML
+  --compact             emit unpadded rows with minimal '---' separators for a
+                        leaner source file. Alignment markers still apply
 ```
 
 ## Running Tests
