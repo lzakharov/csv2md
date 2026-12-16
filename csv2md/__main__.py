@@ -72,6 +72,13 @@ def main():
         help=r"replace newlines ('\n' and '\r\n') in cells with this string. "
         r"Use '&#10;' for renderers that sanitize HTML",
     )
+    parser.add_argument(
+        "--compact",
+        dest="compact",
+        action="store_true",
+        help="emit unpadded rows with minimal '---' separators for a leaner "
+        "source file. Alignment markers still apply",
+    )
     args = parser.parse_args()
 
     try:
@@ -129,6 +136,7 @@ def process_file(args, columns, file):
             args.right_aligned_columns,
             args.no_header_row,
             args.newline_replacement,
+            pad=not args.compact,
         )
     )
 
