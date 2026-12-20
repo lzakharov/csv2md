@@ -5,6 +5,7 @@
   table output: unpadded rows with minimal `---` separators, for leaner source
   files. Alignment markers still apply
 * Fix column loss on ragged CSV input: pad short rows with empty cells instead of sizing columns by the narrowest row
+* Escape backslashes in cells so a literal backslash before a pipe or other punctuation (e.g. a regex like `a\|b`) survives GFM rendering
 
 # 1.8.0 (November 10, 2026)
 
