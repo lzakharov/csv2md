@@ -107,6 +107,11 @@ cells_with_extra_field = [
     ["1", "2", "EXTRA"],
 ]
 
+cells_with_narrow_ragged_rows = [
+    ["a", "b", "c"],
+    ["1", "2"],
+]
+
 normal_md = (
     "| year | make  | model                      | description                           | price   |\n"
     "| ---- | ----- | -------------------------- | ------------------------------------- | ------- |\n"
@@ -180,6 +185,10 @@ md_with_extra_field = "| a | b |       |\n| - | - | ----- |\n| 1 | 2 | EXTRA |"
 
 md_with_default_columns_and_extra_field = (
     "| a | b | c     |\n| - | - | ----- |\n| a | b |       |\n| 1 | 2 | EXTRA |"
+)
+
+md_with_narrow_ragged_rows_and_alignment = (
+    "| a | b  | c   |\n| - | -: | :-: |\n| 1 | 2  |     |"
 )
 
 
@@ -289,6 +298,12 @@ class TestTable(TestCase):
         expected = md_with_default_columns_and_extra_field
         table = Table(cells_with_extra_field)
         actual = table.markdown(no_header_row=True)
+        self.assertEqual(expected, actual)
+
+    def test_markdown_with_narrow_ragged_rows_and_alignment(self):
+        expected = md_with_narrow_ragged_rows_and_alignment
+        table = Table(cells_with_narrow_ragged_rows)
+        actual = table.markdown(center_aligned_columns=[2], right_aligned_columns=[1])
         self.assertEqual(expected, actual)
 
     def test_parse_csv(self):
