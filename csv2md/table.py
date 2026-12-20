@@ -34,6 +34,9 @@ class Table:
                 widths[column] = max(widths[column], 3)  # :-:
 
         def ljust_row(row):
+            row = list(row)
+            if row:
+                row += [""] * (len(widths) - len(row))
             return [cell.ljust(width) for cell, width in zip(row, widths)]
 
         def format_row(row):
@@ -50,9 +53,7 @@ class Table:
 
         if right_aligned_columns is not None:
             for column in right_aligned_columns:
-                separators[column] = (
-                    ("-" * (widths[column] - 1)) + ":" if pad else "-:"
-                )
+                separators[column] = ("-" * (widths[column] - 1)) + ":" if pad else "-:"
         if center_aligned_columns is not None:
             for column in center_aligned_columns:
                 separators[column] = (
@@ -60,8 +61,7 @@ class Table:
                 )
 
         if no_header_row:
-            width = len(cells[0])
-            headers = self.make_default_headers(width)
+            headers = self.make_default_headers(len(widths))
             if pad:
                 rows.insert(0, format_row(ljust_row(headers)))
             else:
@@ -73,7 +73,11 @@ class Table:
 
     @staticmethod
     def __widths(cells):
-        return list(map(max, zip(*[list(map(len, row)) for row in cells if row])))
+        widths = [0] * max(map(len, cells), default=0)
+        for row in cells:
+            for i, cell in enumerate(row):
+                widths[i] = max(widths[i], len(cell))
+        return widths
 
     @staticmethod
     def parse_csv(file, delimiter=",", quotechar='"', columns=None):
