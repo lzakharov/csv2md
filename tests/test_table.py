@@ -167,6 +167,10 @@ md_with_narrow_columns_and_alignment = (
     "| 1   | 2 | 3  | 4 |\n| :-: | - | -: | - |\n| 5   | 6 | 7  | 8 |"
 )
 
+md_with_backslash_and_pipe = (
+    "| id | pattern | next |\n| -- | ------- | ---- |\n| 1  | a\\\\\\|b  | ok   |"
+)
+
 md_with_ragged_rows = (
     "| region | note   | units |       |\n"
     "| ------ | ------ | ----- | ----- |\n"
@@ -251,6 +255,12 @@ class TestTable(TestCase):
         expected = md_with_narrow_columns_and_alignment
         table = Table(cells_with_narrow_columns)
         actual = table.markdown(center_aligned_columns=[0], right_aligned_columns=[2])
+        self.assertEqual(expected, actual)
+
+    def test_markdown_with_backslash_and_pipe(self):
+        expected = md_with_backslash_and_pipe
+        table = Table([["id", "pattern", "next"], ["1", "a\\|b", "ok"]])
+        actual = table.markdown()
         self.assertEqual(expected, actual)
 
     def test_markdown_with_newlines_in_cells(self):

@@ -20,6 +20,7 @@ class Table:
             return ""
 
         def format_cell(cell):
+            cell = cell.replace("\\", "\\\\")
             cell = cell.replace("\r\n", newline_replacement)
             cell = cell.replace("\n", newline_replacement)
             return cell.replace("|", r"\|")
