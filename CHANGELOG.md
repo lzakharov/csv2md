@@ -1,5 +1,7 @@
 # Unreleased
 
+# 1.9.0 (December 20, 2026)
+
 * Add `--newline-replacement` option to customize newline replacement in cells
 * Add `pad` option to `Table.markdown()` and `--compact` CLI flag for compact
   table output: unpadded rows with minimal `---` separators, for leaner source
