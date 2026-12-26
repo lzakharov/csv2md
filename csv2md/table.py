@@ -81,8 +81,17 @@ class Table:
         return widths
 
     @staticmethod
+    def __strip_bom(lines):
+        # Excel and others prefix CSV files with a UTF-8 BOM; without this it
+        # ends up inside the first cell (and breaks a quoted first cell).
+        for i, line in enumerate(lines):
+            yield line[1:] if i == 0 and line.startswith("\ufeff") else line
+
+    @staticmethod
     def parse_csv(file, delimiter=",", quotechar='"', columns=None):
-        reader = csv.reader(file, delimiter=delimiter, quotechar=quotechar)
+        reader = csv.reader(
+            Table.__strip_bom(file), delimiter=delimiter, quotechar=quotechar
+        )
 
         if columns is None:
             cells = list(reader)

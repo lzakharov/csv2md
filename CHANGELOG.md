@@ -1,5 +1,7 @@
 # Unreleased
 
+* Strip a leading UTF-8 byte order mark from CSV input instead of leaving it in the first cell
+
 # 1.9.0 (December 20, 2026)
 
 * Add `--newline-replacement` option to customize newline replacement in cells
