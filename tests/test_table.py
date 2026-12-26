@@ -323,6 +323,15 @@ class TestTable(TestCase):
         self.assertEqual(expected_cells, actual.cells)
         self.assertEqual(expected_widths, actual.widths)
 
+    def test_parse_csv_with_utf8_bom(self):
+        actual = Table.parse_csv(io.StringIO("\ufeff" + normal_csv))
+        self.assertEqual(normal_cells, actual.cells)
+        self.assertEqual(normal_widths, actual.widths)
+
+    def test_parse_csv_with_utf8_bom_and_quoted_first_cell(self):
+        actual = Table.parse_csv(io.StringIO('\ufeff"a,b",c\n1,2\n'))
+        self.assertEqual([["a,b", "c"], ["1", "2"]], actual.cells)
+
     def test_parse_csv_with_custom_delimiter(self):
         expected_cells = normal_cells
         expected_widths = normal_widths
