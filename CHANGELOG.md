@@ -1,5 +1,7 @@
 # Unreleased
 
+* Keep the Markdown table separator intact when an entire CSV column is empty
+
 # 1.9.0 (December 20, 2026)
 
 * Add `--newline-replacement` option to customize newline replacement in cells

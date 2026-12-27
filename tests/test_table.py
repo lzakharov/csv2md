@@ -197,6 +197,11 @@ md_with_narrow_ragged_rows_and_alignment = (
 
 
 class TestTable(TestCase):
+    def test_markdown_with_entirely_empty_column(self):
+        table = Table.parse_csv(io.StringIO("A,,C\n1,,3"))
+        expected = "| A |   | C |\n| - | - | - |\n| 1 |   | 3 |"
+        self.assertEqual(expected, table.markdown())
+
     def test_markdown_empty_table(self):
         expected = ""
         table = Table([])
