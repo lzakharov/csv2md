@@ -29,10 +29,16 @@ Generate Markdown table from CSV file:
 csv2md table.csv
 ```
 
-Generate Markdown table from TSV file:
+Generate a Markdown table from a TSV file in Bash:
 
-```commandline
+```bash
 csv2md -d $'\t' table.tsv
+```
+
+In PowerShell, use a backtick to escape the tab character:
+
+```powershell
+csv2md -d "`t" table.tsv
 ```
 
 Generate Markdown tables from list of CSV files:
