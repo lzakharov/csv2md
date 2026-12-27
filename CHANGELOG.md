@@ -1,5 +1,7 @@
 # Unreleased
 
+* Reject descending ranges in `--columns` instead of silently skipping them
+
 # 1.9.0 (December 20, 2026)
 
 * Add `--newline-replacement` option to customize newline replacement in cells

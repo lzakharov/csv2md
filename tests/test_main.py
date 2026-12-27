@@ -1,10 +1,13 @@
 import io
 from unittest import TestCase, mock
 
-from csv2md.__main__ import main
+from csv2md.__main__ import main, parse_columns
 
 
 class TestMain(TestCase):
+    def test_inclusive_column_ranges(self):
+        self.assertEqual(parse_columns("0-1,3-3"), [0, 1, 3])
+
     @mock.patch("sys.argv", ["csv2md", "--compact"])
     @mock.patch("sys.stdin", io.StringIO("year,make\n1997,Ford\n"))
     @mock.patch("sys.stdout", new_callable=io.StringIO)
@@ -23,6 +26,15 @@ class TestMain(TestCase):
 
 
 class TestMainExceptions(TestCase):
+    @mock.patch("sys.argv", ["csv2md", "-C", "0,3-1"])
+    @mock.patch("sys.stderr", new_callable=io.StringIO)
+    def test_descending_column_range(self, mock_stderr):
+        with self.assertRaises(SystemExit) as cm:
+            main()
+
+        self.assertEqual(cm.exception.code, 2)
+        self.assertIn('Invalid column identifier "3-1"', mock_stderr.getvalue())
+
     @mock.patch("sys.argv", ["csv2md", "missing.csv"])
     def test_missing_file(self):
         with self.assertRaises(SystemExit) as cm:
