@@ -49,6 +49,9 @@ class Table:
         else:
             # Compact mode: no column padding, minimal separators.
             # Keeps source files lean when cells have very different lengths.
+            # GFM requires the header and separator to have the same cell count.
+            if not no_header_row and cells[0]:
+                cells[0] += [""] * (len(widths) - len(cells[0]))
             rows = [format_row(row) for row in cells]
             separators = ["---" for _ in widths]
 

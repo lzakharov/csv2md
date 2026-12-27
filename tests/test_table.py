@@ -238,6 +238,17 @@ class TestTable(TestCase):
         actual = table.markdown(pad=False)
         self.assertEqual(expected, actual)
 
+    def test_markdown_compact_with_short_header(self):
+        table = Table.parse_csv(io.StringIO("a|b\nx\n\n1,2,3\n"))
+        expected = "| a\\|b |  |  |\n| --- | :-: | -: |\n| x |\n|  |\n| 1 | 2 | 3 |"
+        self.assertEqual(expected, table.markdown([1], [2], pad=False))
+        self.assertEqual([["a|b"], ["x"], [], ["1", "2", "3"]], table.cells)
+
+    def test_markdown_compact_with_short_first_row_no_header(self):
+        table = Table(cells_with_short_header)
+        expected = "| a | b |\n| --- | --- |\n| one |\n| a | bb |\n| ccc | dddd |"
+        self.assertEqual(expected, table.markdown(no_header_row=True, pad=False))
+
     def test_markdown_compact_with_alignment(self):
         expected = (
             "| year | make | model | description | price |\n"

@@ -1,5 +1,6 @@
 # Unreleased
 
+* Fill missing header cells in compact output so ragged CSV renders as a Markdown table
 * Keep the Markdown table separator intact when an entire CSV column is empty
 
 # 1.9.0 (December 20, 2026)

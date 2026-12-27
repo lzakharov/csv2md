@@ -13,6 +13,14 @@ class TestMain(TestCase):
         expected = "| year | make |\n| --- | --- |\n| 1997 | Ford |"
         self.assertEqual(expected, mock_stdout.getvalue().strip())
 
+    @mock.patch("sys.argv", ["csv2md", "--compact"])
+    @mock.patch("sys.stdin", io.StringIO("name\nAlice,blue\nBob,green\n"))
+    @mock.patch("sys.stdout", new_callable=io.StringIO)
+    def test_compact_flag_with_short_header(self, mock_stdout):
+        main()
+        expected = "| name |  |\n| --- | --- |\n| Alice | blue |\n| Bob | green |\n"
+        self.assertEqual(expected, mock_stdout.getvalue())
+
     @mock.patch("sys.argv", ["csv2md", "--compact", "-H"])
     @mock.patch("sys.stdin", io.StringIO("1997,Ford\n1999,Chevy\n"))
     @mock.patch("sys.stdout", new_callable=io.StringIO)
