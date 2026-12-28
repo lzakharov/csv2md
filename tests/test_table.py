@@ -251,12 +251,7 @@ class TestTable(TestCase):
         self.assertEqual(expected, actual)
 
     def test_markdown_compact_ragged_rows(self):
-        expected = (
-            "| name |  |\n"
-            "| --- | --- |\n"
-            "| Alice | blue |\n"
-            "| Bob | green |"
-        )
+        expected = "| name |  |\n| --- | --- |\n| Alice | blue |\n| Bob | green |"
         table = Table([["name"], ["Alice", "blue"], ["Bob", "green"]])
         actual = table.markdown(pad=False)
         self.assertEqual(expected, actual)
