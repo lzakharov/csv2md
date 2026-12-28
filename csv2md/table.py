@@ -74,7 +74,7 @@ class Table:
 
     @staticmethod
     def __widths(cells):
-        widths = [0] * max(map(len, cells), default=0)
+        widths = [1] * max(map(len, cells), default=0)
         for row in cells:
             for i, cell in enumerate(row):
                 widths[i] = max(widths[i], len(cell))

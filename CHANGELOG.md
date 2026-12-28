@@ -1,5 +1,6 @@
 # Unreleased
 
+* Keep the Markdown table separator intact when an entire CSV column is empty
 * Reject descending ranges in `--columns` instead of silently skipping them
 
 # 1.9.0 (December 20, 2026)
