@@ -5,6 +5,18 @@ from csv2md.__main__ import main
 
 
 class TestMain(TestCase):
+    @mock.patch("sys.argv", ["csv2md", "--compact", "-C", "0-1,3-3"])
+    @mock.patch(
+        "sys.stdin", io.StringIO("year,make,model,price\n1997,Ford,E350,3000.00\n")
+    )
+    @mock.patch("sys.stdout", new_callable=io.StringIO)
+    def test_inclusive_column_ranges(self, mock_stdout):
+        main()
+        expected = (
+            "| year | make | price |\n| --- | --- | --- |\n| 1997 | Ford | 3000.00 |"
+        )
+        self.assertEqual(expected, mock_stdout.getvalue().strip())
+
     @mock.patch("sys.argv", ["csv2md", "--compact"])
     @mock.patch("sys.stdin", io.StringIO("year,make\n1997,Ford\n"))
     @mock.patch("sys.stdout", new_callable=io.StringIO)
@@ -23,6 +35,15 @@ class TestMain(TestCase):
 
 
 class TestMainExceptions(TestCase):
+    @mock.patch("sys.argv", ["csv2md", "-C", "0,3-1"])
+    @mock.patch("sys.stderr", new_callable=io.StringIO)
+    def test_descending_column_range(self, mock_stderr):
+        with self.assertRaises(SystemExit) as cm:
+            main()
+
+        self.assertEqual(cm.exception.code, 2)
+        self.assertIn('Invalid column identifier "3-1"', mock_stderr.getvalue())
+
     @mock.patch("sys.argv", ["csv2md", "missing.csv"])
     def test_missing_file(self):
         with self.assertRaises(SystemExit) as cm:
