@@ -119,6 +119,7 @@ def parse_columns(columns):
 
             if a > b:
                 raise ColumnIdentifierError(c)
+
             result.extend(range(a, b + 1))
         else:
             if not c.isdecimal():
