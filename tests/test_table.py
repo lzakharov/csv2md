@@ -400,11 +400,11 @@ class TestTable(TestCase):
             "y",
             "z",
             "aa",
-            "bb",
-            "cc",
-            "dd",
-            "ee",
-            "ff",
-            "gg",
+            "ab",
+            "ac",
+            "ad",
+            "ae",
+            "af",
+            "ag",
         )
         self.assertEqual(Table.make_default_headers(33), expected)
