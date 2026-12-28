@@ -33,6 +33,14 @@ class TestMain(TestCase):
         expected = "| a | b |\n| --- | --- |\n| 1997 | Ford |\n| 1999 | Chevy |"
         self.assertEqual(expected, mock_stdout.getvalue().strip())
 
+    @mock.patch("sys.argv", ["csv2md", "--compact", "-H"])
+    @mock.patch("sys.stdin", io.StringIO(",".join(["x"] * 28)))
+    @mock.patch("sys.stdout", new_callable=io.StringIO)
+    def test_excel_headers_after_z(self, mock_stdout):
+        main()
+        header = mock_stdout.getvalue().splitlines()[0]
+        self.assertTrue(header.endswith("| z | aa | ab |"))
+
 
 class TestMainExceptions(TestCase):
     @mock.patch("sys.argv", ["csv2md", "-C", "0,3-1"])
