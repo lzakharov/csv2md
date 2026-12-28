@@ -116,9 +116,11 @@ options:
                         zero) to be processed, e.g. "0,3-5,7". Indices out of
                         range will be ignored
   -c [CENTER_ALIGNED_COLUMNS ...], --center-aligned-columns [CENTER_ALIGNED_COLUMNS ...]
-                        column numbers with center alignment (from zero)
+                        column numbers with center alignment (from zero).
+                        Numbers out of range will be ignored
   -r [RIGHT_ALIGNED_COLUMNS ...], --right-aligned-columns [RIGHT_ALIGNED_COLUMNS ...]
-                        column numbers with right alignment (from zero)
+                        column numbers with right alignment (from zero).
+                        Numbers out of range will be ignored
   -H, --no-header-row   specify that the input CSV has no header row.
                         Will create default headers in Excel format
                         (a,b,c,...)

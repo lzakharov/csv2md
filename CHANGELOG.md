@@ -3,6 +3,7 @@
 * Keep the Markdown table separator intact when an entire CSV column is empty
 * Reject descending ranges in `--columns` instead of silently skipping them
 * Pad short rows with empty cells in `--compact` output too, so every row has the same number of columns on ragged CSV input
+* Ignore out-of-range column numbers in `--center-aligned-columns` and `--right-aligned-columns` instead of failing
 
 # 1.9.0 (December 20, 2026)
 

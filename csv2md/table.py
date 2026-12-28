@@ -27,6 +27,8 @@ class Table:
 
         cells = [[format_cell(cell) for cell in row] for row in self.cells]
         widths = self.__widths(cells)
+        right_aligned_columns = self.__existing(right_aligned_columns, len(widths))
+        center_aligned_columns = self.__existing(center_aligned_columns, len(widths))
         if right_aligned_columns is not None:
             for column in right_aligned_columns:
                 widths[column] = max(widths[column], 2)  # -:
@@ -76,6 +78,12 @@ class Table:
         rows.insert(1, format_row(separators))
 
         return "\n".join(rows)
+
+    @staticmethod
+    def __existing(columns, count):
+        if columns is None:
+            return None
+        return [column for column in columns if -count <= column < count]
 
     @staticmethod
     def __widths(cells):

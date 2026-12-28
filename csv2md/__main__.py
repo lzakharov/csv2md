@@ -47,7 +47,7 @@ def main():
         nargs="*",
         type=int,
         default=[],
-        help="column numbers with center alignment (from zero)",
+        help="column numbers with center alignment (from zero). Numbers out of range will be ignored",
     )
     parser.add_argument(
         "-r",
@@ -56,7 +56,7 @@ def main():
         nargs="*",
         type=int,
         default=[],
-        help="column numbers with right alignment (from zero)",
+        help="column numbers with right alignment (from zero). Numbers out of range will be ignored",
     )
     parser.add_argument(
         "-H",

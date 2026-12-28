@@ -256,6 +256,14 @@ class TestTable(TestCase):
         actual = table.markdown(pad=False)
         self.assertEqual(expected, actual)
 
+    def test_markdown_ignores_out_of_range_alignment(self):
+        table = Table([["a", "b"], ["1", "2"]])
+        for pad in (True, False):
+            self.assertEqual(
+                table.markdown([0], [1], pad=pad),
+                table.markdown([0, 2], [1, 7, -3], pad=pad),
+            )
+
     def test_markdown_with_default_columns(self):
         expected = normal_md_with_default_columns
         table = Table(normal_cells)
