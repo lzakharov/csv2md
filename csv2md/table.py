@@ -89,10 +89,13 @@ class Table:
     def parse_csv(file, delimiter=",", quotechar='"', columns=None):
         reader = csv.reader(file, delimiter=delimiter, quotechar=quotechar)
 
-        if columns is None:
-            cells = list(reader)
-        else:
-            cells = [[row[i] for i in columns if 0 <= i < len(row)] for row in reader]
+        cells = list(reader)
+        if columns is not None:
+            width = max(map(len, cells), default=0)
+            selected = [i for i in columns if 0 <= i < width]
+            for index, row in enumerate(cells):
+                if row:
+                    cells[index] = [row[i] if i < len(row) else "" for i in selected]
 
         return Table(cells)
 
