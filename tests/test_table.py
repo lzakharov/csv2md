@@ -359,6 +359,11 @@ class TestTable(TestCase):
         self.assertEqual(expected_cells, actual.cells)
         self.assertEqual(expected_widths, actual.widths)
 
+    def test_parse_csv_with_reordered_columns_and_short_rows(self):
+        csv_input = io.StringIO("name,city,score\nAda,London,10\nJo,Rome\n")
+        table = Table.parse_csv(csv_input, columns=[2, 8, 0])
+        self.assertEqual("|  | Jo |", table.markdown(pad=False).splitlines()[-1])
+
     def test_parse_csv_with_empty_lines(self):
         expected_cells = cells_with_empty_rows
         expected_widths = normal_widths
