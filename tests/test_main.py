@@ -41,6 +41,16 @@ class TestMain(TestCase):
         header = mock_stdout.getvalue().splitlines()[0]
         self.assertTrue(header.endswith("| z | aa | ab |"))
 
+    @mock.patch("sys.argv", ["csv2md", "--compact", "a.csv", "b.csv"])
+    @mock.patch("sys.stdout", new_callable=io.StringIO)
+    def test_multiple_files_are_separated_by_blank_line(self, mock_stdout):
+        files = [io.StringIO("a\n1\n"), io.StringIO("b\n2\n")]
+        with mock.patch("builtins.open", side_effect=files):
+            main()
+
+        expected = "| a |\n| --- |\n| 1 |\n\n| b |\n| --- |\n| 2 |\n"
+        self.assertEqual(expected, mock_stdout.getvalue())
+
 
 class TestMainExceptions(TestCase):
     @mock.patch("sys.argv", ["csv2md", "-C", "0,3-1"])
