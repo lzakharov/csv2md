@@ -27,6 +27,20 @@ class Table:
 
         cells = [[format_cell(cell) for cell in row] for row in self.cells]
         widths = self.__widths(cells)
+        # Ignore alignment columns outside the table, as --columns does;
+        # a negative index would otherwise silently align from the end.
+        if center_aligned_columns is not None:
+            center_aligned_columns = [
+                column
+                for column in center_aligned_columns
+                if 0 <= column < len(widths)
+            ]
+        if right_aligned_columns is not None:
+            right_aligned_columns = [
+                column
+                for column in right_aligned_columns
+                if 0 <= column < len(widths)
+            ]
         if right_aligned_columns is not None:
             for column in right_aligned_columns:
                 widths[column] = max(widths[column], 2)  # -:
