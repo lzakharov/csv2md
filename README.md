@@ -89,6 +89,27 @@ Markdown table:
 
 You can also specify delimiter, quotation characters and alignment (see [Help](https://github.com/lzakharov/csv2md#help)).
 
+### Aligning selected columns
+
+To show only the make and price from `simple.csv` and right-align the price:
+
+```commandline
+csv2md -C 1,4 --compact simple.csv -r 1
+```
+
+```
+| make | price |
+| --- | -: |
+| Ford | 3000.00 |
+| Chevy | 4900.00 |
+| Jeep | 4799.00 |
+```
+
+`-C` uses zero-based indices from the input. The alignment options `-r` and
+`-c` use zero-based indices in the resulting table, so `price` moves from
+input column 4 to output column 1. Put the filename before `-r` or `-c`
+because each option accepts multiple column numbers.
+
 ## Help
 
 To view help run `csv2md -h`:
