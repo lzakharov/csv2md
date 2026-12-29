@@ -90,9 +90,11 @@ def main():
         process_file(args, columns, sys.stdin)
         return
 
-    for file in args.files:
+    for i, file in enumerate(args.files):
         try:
             with open(file, "r") as f:
+                if i > 0:
+                    print()  # a blank line keeps adjacent tables separate
                 process_file(args, columns, f)
         except FileNotFoundError:
             sys.exit(f"Error: file '{file}' not found")
