@@ -268,6 +268,16 @@ class TestTable(TestCase):
         actual = table.markdown(center_aligned_columns=[0], right_aligned_columns=[2])
         self.assertEqual(expected, actual)
 
+    def test_markdown_ignores_out_of_range_alignment_columns(self):
+        table = Table([["a", "b"], ["1", "2"]])
+        expected = "| a | b |\n| --- | --- |\n| 1 | 2 |"
+        actual = table.markdown(
+            center_aligned_columns=[99], right_aligned_columns=[-1], pad=False
+        )
+        self.assertEqual(expected, actual)
+        # Padded mode must not crash either.
+        self.assertIn("| a", table.markdown(center_aligned_columns=[99]))
+
     def test_markdown_with_backslash_and_pipe(self):
         expected = md_with_backslash_and_pipe
         table = Table([["id", "pattern", "next"], ["1", "a\\|b", "ok"]])
