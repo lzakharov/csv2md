@@ -27,6 +27,10 @@ class Table:
 
         cells = [[format_cell(cell) for cell in row] for row in self.cells]
         widths = self.__widths(cells)
+        # A blank header still needs one cell per separator for a valid table.
+        if not no_header_row and not cells[0]:
+            cells[0] = [""] * len(widths)
+
         if right_aligned_columns is not None:
             for column in right_aligned_columns:
                 widths[column] = max(widths[column], 2)  # -:
