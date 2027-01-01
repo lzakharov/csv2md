@@ -309,6 +309,14 @@ class TestTable(TestCase):
         actual = table.markdown()
         self.assertEqual(expected, actual)
 
+    def test_markdown_with_blank_header(self):
+        table = Table.parse_csv(io.StringIO("\n1,22\n"))
+        self.assertEqual(table.markdown(), "|   |    |\n| - | -- |\n| 1 | 22 |")
+        self.assertEqual(
+            table.markdown(pad=False), "|  |  |\n| --- | --- |\n| 1 | 22 |"
+        )
+        self.assertEqual(table.cells, [[], ["1", "22"]])
+
     def test_markdown_with_extra_field(self):
         expected = md_with_extra_field
         table = Table(cells_with_extra_field)
