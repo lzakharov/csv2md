@@ -1,5 +1,6 @@
 # Unreleased
 
+* Keep a blank CSV header aligned with the Markdown separator in both output modes
 * Keep the Markdown table separator intact when an entire CSV column is empty
 * Reject descending ranges in `--columns` instead of silently skipping them
 * Pad short rows with empty cells in `--compact` output too, so every row has the same number of columns on ragged CSV input
