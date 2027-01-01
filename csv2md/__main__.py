@@ -5,6 +5,12 @@ from .exceptions import BaseError, ColumnIdentifierError
 from .table import Table
 
 
+def single_character(value):
+    if len(value) != 1:
+        raise argparse.ArgumentTypeError("expected a single character")
+    return value
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Parse CSV files into Markdown tables."
@@ -20,7 +26,7 @@ def main():
         "-d",
         "--delimiter",
         metavar="DELIMITER",
-        type=str,
+        type=single_character,
         default=",",
         help="delimiter character. Default is ','",
     )
@@ -28,7 +34,7 @@ def main():
         "-q",
         "--quotechar",
         metavar="QUOTECHAR",
-        type=str,
+        type=single_character,
         default='"',
         help="quotation character. Default is '\"'",
     )
