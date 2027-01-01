@@ -53,6 +53,19 @@ class TestMain(TestCase):
 
 
 class TestMainExceptions(TestCase):
+    @mock.patch("sys.stderr", new_callable=io.StringIO)
+    def test_csv_options_must_be_single_characters(self, stderr):
+        for flag, value in [("--delimiter", "::"), ("--quotechar", "")]:
+            with (
+                self.subTest(flag=flag),
+                mock.patch("sys.argv", ["csv2md", flag, value]),
+            ):
+                with self.assertRaises(SystemExit) as cm:
+                    main()
+                self.assertEqual(cm.exception.code, 2)
+                self.assertIn(flag, stderr.getvalue())
+                self.assertIn("single character", stderr.getvalue())
+
     @mock.patch("sys.argv", ["csv2md", "-C", "0,3-1"])
     @mock.patch("sys.stderr", new_callable=io.StringIO)
     def test_descending_column_range(self, mock_stderr):
