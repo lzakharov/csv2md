@@ -274,6 +274,13 @@ class TestTable(TestCase):
         actual = table.markdown()
         self.assertEqual(expected, actual)
 
+    def test_markdown_with_mixed_line_endings(self):
+        table = Table([["value"], ["a\rb\r\nc\nd"]])
+        self.assertEqual(
+            table.markdown(newline_replacement=" / ", pad=False),
+            "| value |\n| --- |\n| a / b / c / d |",
+        )
+
     def test_markdown_with_newlines_in_cells(self):
         expected = md_with_newlines_in_cells
         table = Table(cells_with_newlines)

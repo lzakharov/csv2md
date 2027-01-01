@@ -21,7 +21,7 @@ class Table:
 
         def format_cell(cell):
             cell = cell.replace("\\", "\\\\")
-            cell = cell.replace("\r\n", newline_replacement)
+            cell = cell.replace("\r\n", "\n").replace("\r", "\n")
             cell = cell.replace("\n", newline_replacement)
             return cell.replace("|", r"\|")
 
